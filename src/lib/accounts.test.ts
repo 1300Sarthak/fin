@@ -5,7 +5,7 @@ describe("account type inference", () => {
   // "Health Savings Account" contains "Savings", so the generic savings rule
   // used to claim it and the balance counted as spendable cash.
   test("an HSA is not a savings account", () => {
-    expect(inferAccountType("Health Savings Account (4598)", "Fidelity Investments")).toBe("hsa");
+    expect(inferAccountType("Health Savings Account (0000)", "Fidelity Investments")).toBe("hsa");
     expect(inferAccountType("HSA", "Fidelity")).toBe("hsa");
     expect(inferAccountType("Advantage Savings", "Bank of America")).toBe("savings");
   });
